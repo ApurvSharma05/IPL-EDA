@@ -1,7 +1,5 @@
 # IPL Analytics
 
-[![CI](https://github.com/ApurvSharma05/IPL-EDA/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/IPL-EDA/actions/workflows/ci.yml)
-
 Explore 295,732 IPL deliveries across 1,243 matches with a validated Python pipeline, notebooks and a FastAPI service.
 
 [Setup](#setup) · [Tests](tests/)
