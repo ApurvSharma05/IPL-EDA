@@ -14,9 +14,9 @@ flowchart LR
 ## 📋 Table of Contents
 1. [Overview & Problem Statement](#-overview--problem-statement)
 2. [Key Analytical Findings](#-key-analytical-findings)
-3. [Architecture & System Flow](#-architecture--system-flow)
+3. [Architecture & System Flow](#architecture--system-flow)
 4. [FastAPI Microservice & Endpoints](#-fastapi-microservice--endpoints)
-5. [Data Quality & Evaluation Contracts](#-data-quality--evaluation-contracts)
+5. [Data Quality & Evaluation Contracts](#data-quality--evaluation-contracts)
 6. [Data Engineering Audit & Bug Fixes](#-data-engineering-audit--bug-fixes)
 7. [Setup](#setup)
 8. [Docker & Containerized Deployment](#-docker--containerized-deployment)
@@ -49,7 +49,7 @@ This project transforms unstructured delivery events into a verified, production
 
 ---
 
-## 🏗️ Architecture & System Flow
+## Architecture & System Flow
 
 ```mermaid
 flowchart TD
@@ -117,7 +117,7 @@ curl -X GET "http://localhost:8000/api/v1/players/batting?name=V%20Kohli"
 
 ---
 
-## 🛡️ Data Quality & Evaluation Contracts
+## Data Quality & Evaluation Contracts
 
 Data reliability is guaranteed via **Pandera data contracts** and a **Golden Benchmark Suite**:
 
