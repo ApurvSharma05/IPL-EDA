@@ -1,15 +1,17 @@
-# IPL Analytics Platform & Exploratory Data Analysis
+# IPL Analytics
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.141+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Pandera Contracts](https://img.shields.io/badge/Data%20Contracts-Pandera-orange.svg)](https://pandera.readthedocs.io/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Tests](https://img.shields.io/badge/pytest-25%2F25%20passing-brightgreen.svg)](https://docs.pytest.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/ApurvSharma05/IPL-EDA/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/IPL-EDA/actions/workflows/ci.yml)
 
-An enterprise-grade sports analytics platform and data engineering pipeline analyzing **19 seasons of Indian Premier League (IPL) cricket** (2008–2026). The platform processes **295,732 ball-by-ball delivery events across 1,243 matches**, enforcing strict Pandera data validation contracts and serving analytical queries via a containerized FastAPI microservice (latency has not been benchmarked).
+Explore 295,732 IPL deliveries across 1,243 matches with a validated Python pipeline, notebooks and a FastAPI service.
 
----
+[Setup](#setup) · [Tests](tests/)
+
+```mermaid
+flowchart LR
+    A["Deliveries"] --> B["Validation"] --> C["Match statistics"] --> D["API"]
+```
+
+**Does chasing give teams an edge?** The [published summary](data/summary_statistics.csv) reports a 53.8% win rate for chasing teams. Toss winners won 50.5% of matches. These are descriptive rates across matches, not estimates of causation. [Explore the notebook](notebooks/IPL_EDA_Improved.ipynb).
 
 ## 📋 Table of Contents
 1. [Overview & Problem Statement](#-overview--problem-statement)
@@ -18,7 +20,7 @@ An enterprise-grade sports analytics platform and data engineering pipeline anal
 4. [FastAPI Microservice & Endpoints](#-fastapi-microservice--endpoints)
 5. [Data Quality & Evaluation Contracts](#-data-quality--evaluation-contracts)
 6. [Data Engineering Audit & Bug Fixes](#-data-engineering-audit--bug-fixes)
-7. [Getting Started (Quickstart)](#-getting-started-quickstart)
+7. [Setup](#setup)
 8. [Docker & Containerized Deployment](#-docker--containerized-deployment)
 9. [Automated Test Suite](#-automated-test-suite)
 10. [Repository Directory Structure](#-repository-directory-structure)
@@ -133,7 +135,7 @@ Data reliability is guaranteed via **Pandera data contracts** and a **Golden Ben
 
 ## 🔧 Data Engineering Audit & Bug Fixes
 
-During the senior engineering review documented in [`PROJECT_REVIEW.md`](./PROJECT_REVIEW.md), four critical data integrity defects were identified and resolved:
+The [engineering review](docs/PROJECT_REVIEW.md) covers four fixes to the data pipeline.
 
 1. **Resolved Dataframe Desynchronization Bug:**
    - *Problem:* `df = ipl.copy()` was executed before `team_name_mapping` was applied to `ipl`, causing half the downstream code to evaluate unmapped names.
@@ -155,7 +157,7 @@ During the senior engineering review documented in [`PROJECT_REVIEW.md`](./PROJE
 
 ---
 
-## ⚡ Getting Started (Quickstart)
+## Setup
 
 ### Prerequisites
 - Python 3.9+ (Python 3.11 recommended)
@@ -259,7 +261,6 @@ IPL-EDA/
 ├── .gitignore                    # Environment & temporary file exclusions
 ├── docker-compose.yml            # Local multi-container orchestration
 ├── Dockerfile                    # Multi-stage production container build
-├── PROJECT_REVIEW.md             # In-depth Senior Engineering code & interview review
 ├── pyproject.toml                # Modern Python build tool specifications
 ├── README.md                     # Project documentation & reference manual
 └── run_pipeline.py               # Headless CLI entrypoint for ETL & evaluation
